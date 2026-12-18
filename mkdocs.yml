@@ -1,0 +1,56 @@
+site_name: Arkivum File Format Identification Service (FFIS)
+site_description: Identify file formats using multiple tools and inspect the evidence behind each identification.
+site_url: https://eosc-eden.github.io/arkivum-ffis/
+repo_url: https://github.com/EOSC-EDEN/arkivum-ffis
+docs_dir: docs
+exclude_docs: |
+  casts/
+  requirements.txt
+  Dockerfile
+
+plugins:
+  - search
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    not_found: warn
+    anchors: warn
+
+nav:
+  - Home: index.md
+  - Tutorials:
+      - First identification with curl: tutorials/first-request-curl.md
+      - First identification in the web UI: tutorials/first-request-web-ui.md
+  - How-to guides:
+      - Investigate conflicting identifications: how-to/investigate-matches.md
+      - Identify a dataset and test delimiters: how-to/identify-dataset.md
+  - Reference:
+      - REST API: reference/rest-api.md
+      - Configuration: reference/configuration.md
+      - Result format and statuses: reference/result-container.md
+  - Explanation:
+      - Architecture: explanation/architecture.md
+      - Scope and limitations: explanation/limitations.md
+  - Specification: specification.md
