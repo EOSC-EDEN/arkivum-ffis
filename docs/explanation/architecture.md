@@ -12,12 +12,11 @@ flowchart TD
     F --> M[Google Magika]
     F --> L[Libmagic]
     F --> T[Tika]
-    A --> W
-    L --> W
-    S --> W
-    M --> W
-    T --> W
-    W --> R[JSON identifiers and provenance]
+    A --> R
+    L --> R
+    S --> R
+    M --> R
+    T --> R[JSON identifiers and provenance]
     R --> W
     W --> U
 ```
