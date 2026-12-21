@@ -1,30 +1,24 @@
 # Architecture
 
-Arkivum provides FFIS through the shared EDEN Wrapper. Identification is part of the native ingest workflow rather than a direct public call to the CSC reference service.
+The Arkivum File Format Identification Service (FFIS) is accessed through the Arkivum EDEN Wrapper. 
 
 ```mermaid
 flowchart TD
-    A[Client or web UI] --> W[EDEN Wrapper]
+    A[Client or web UI] --> W[Arkivum EDEN Wrapper]
     W --> I[Arkivum ingest pipeline]
-    I --> T[Native Tika identification]
-    I --> E[PRONOM enrichment microservice]
-    C[CAS storage] --> E
-    E --> F[FFIS sidecar]
+    I --> A[Arkivum extended Tika file format identification]
+    I -->  F[EDEN File Format Identification Service]
     F --> S[Siegfried Deluxe signatures]
     F --> M[Google Magika]
     F --> L[Libmagic]
-    T --> P[PCDM file entity content type]
-    S --> E
-    M --> E
-    L --> E
-    E --> N[PCDM Identifiers metadata]
-    P --> W
-    N --> W
+    F--> T[Tika]
+    A --> W
+    L --> W
+    S --> W
+    M --> W
+    T --> W
     W --> R[JSON identifiers and provenance]
+    R --> A
 ```
 
-The enrichment service streams file content from CAS to the FFIS sidecar. This does not imply constant memory or unlimited size inside the sidecar or a full byte-by-byte validity check. The sidecar uses extended Siegfried signatures, including PRONOM, Tika MIME definitions, LoC and Wikidata. Native Arkivum Tika runs separately, using Arkivum's configured detection extensions.
-
-The enrichment service retains identifier observations and available provenance in the PCDM Identifiers metadata namespace. The Wrapper also reads the file entity's stored content type to provide the native Tika observation. It projects these into a deduplicated candidate list and grouped evidence rather than exposing the internal PCDM representation.
-
-DQA reuses file format information alongside its other checks; standalone FFIS requests only the metadata operation.
+The Arkivum system executes both an extended version of Apache Tika and the EDEN FFIS reference implementation.  The results are combined and returned to the user.
