@@ -44,8 +44,8 @@ nav:
       - First identification with curl: tutorials/first-request-curl.md
       - First identification in the web UI: tutorials/first-request-web-ui.md
   - How-to guides:
-      - Example: File Format Identification Warnings or Conflicts: how-to/investigate-matches.md
-      - Example: Delimiters in Tabular Data Files: how-to/identify-dataset.md
+      - Example of File Format Identification Warnings or Conflicts: how-to/investigate-matches.md
+      - Example of Delimiters in Tabular Data Files: how-to/identify-dataset.md
   - Reference:
       - REST API: reference/rest-api.md
       - Configuration: reference/configuration.md
