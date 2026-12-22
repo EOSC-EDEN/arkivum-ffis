@@ -1,13 +1,13 @@
 # Result format and statuses
 
-The standalone FFIS returns a JSON object with `operationId` and per-file `results`. Optional fields may be omitted.
+The FFIS returns a JSON object with `operationId` and per-file `results`. Optional fields may be omitted.
 
 | Field | Meaning |
 | --- | --- |
-| `fileName` | Reported name or path of the discovered file |
-| `identifiers` | Distinct scheme/value candidate pairs; URIs where available |
+| `fileName` | name or path of the file |
+| `identifiers` | Distinct scheme/value candidate pairs; URIs are provided to reference websites where available |
 | `provenance.tools` | Available observations grouped by tool |
-| `provenance.tools[].identifiers` | Candidates supported by the tool |
+| `provenance.tools[].identifiers` | Candidate file format identifiers provided by the tool |
 | `provenance.tools[].matches` | Individual observations with identification evidence |
 
 ## Identifier schemes
@@ -37,9 +37,28 @@ Each tool record contains a `name` and, where available, `version` and `source`.
 
 The same scheme/value pair can occur in the file summary, tool summary and individual matches. Link them by scheme and value. This preserves multiple independent observations without ranking candidates. Siegfried's `tika` signature library is not a separate Tika run; the native Tika tool has its own provenance record.
 
+## Request statuses
+
+| Status | Meaning |
+| --- | --- |
+| SUBMITTED | Request recorded |
+| DISPATCHING_TO_ARKSYS | Dispatch in progress |
+| WAITING_ON_ARKIVUM | Waiting for Arkivum processing |
+| COLLECTING_RESULTS | Collecting operation outputs |
+| CLEANING_UP | Cleanup in progress |
+| COMPLETED | Processing completed |
+| FAILED | Request failed |
+| CANCELLATION_REQUESTED | Cancellation requested |
+| CANCELLED | Request cancelled |
+
+Use `resultAvailable` to determine whether the report can be retrieved.  A completed request means the Wrapper has finished collecting results, not that every tool succeeded or every candidate is correct. 
+
+
 ## Example
 
-The following abridged report is based on a real delimiter test with semicolon-delimited content and a misleading TSV extension. The operation identifier and path are shortened, and one signature-library observation is omitted. Notice how the extension-based TSV candidates and native Tika's semicolon candidate coexist.
+The following abridged report is based on a test file that contains semicolon-delimited tabular data content and a misleading `.tsv` extension. The operation identifier and path are shortened, and one signature-library observation is omitted. 
+
+Notice how multiple options for MIME type have been identified, some incorrectly based on the file extension rather than the file content.
 
 ```json
 {
@@ -251,23 +270,3 @@ The following abridged report is based on a real delimiter test with semicolon-d
   ]
 }
 ```
-
-The example is deliberately not a definitive classification. In particular the Wikidata Time Shift Video result is inconsistent with the tested textual data.
-
-## Request statuses
-
-| Status | Meaning |
-| --- | --- |
-| SUBMITTED | Request recorded |
-| DISPATCHING_TO_ARKSYS | Dispatch in progress |
-| WAITING_ON_ARKIVUM | Waiting for Arkivum processing |
-| COLLECTING_RESULTS | Collecting operation outputs |
-| CLEANING_UP | Cleanup in progress |
-| COMPLETED | Processing completed |
-| FAILED | Request failed |
-| CANCELLATION_REQUESTED | Cancellation requested |
-| CANCELLED | Request cancelled |
-
-Use `resultAvailable` to determine whether the report can be retrieved. A completed operation does not imply every check succeeded, that every field is available, or that the data meets a preservation policy.
-
-A completed request means the Wrapper has finished collecting results, not that every tool succeeded or every candidate is correct. Standalone FFIS does not return the DQA checksums, file size or virus-scan report. Use [DQA](https://eosc-eden.github.io/arkivum-dqa/) for those fields.
