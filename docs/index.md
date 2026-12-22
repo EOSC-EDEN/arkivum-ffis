@@ -1,6 +1,6 @@
 # Arkivum File Format Identification Service (FFIS)
 
-The Arkivum FFIS identifies file formats and is accessible through the Arkivum EOSC EDEN Wrapper. The Arkivum FFIS returns candidate file format identifiers together with provenance information on which tools were used.  
+The Arkivum FFIS identifies file formats and is accessible through the Arkivum EOSC EDEN Wrapper. The Arkivum FFIS returns candidate file format identifiers together with provenance information on which tools were used and how each tool decided which candidate file format identifiers to suggest.  
 
 ## What the service provides
 
