@@ -42,3 +42,216 @@ The examples below show the results you should may:
 | Semicolon-separated values | `text/csv; delimiter=semicolon` |
 
 Other tools may report different candidates, for example plain text or an extension-based CSV/TSV match. 
+
+An example result of FFIS is provided below for a single tabular data file that contains semi-colon separated values and has an incorrect `.tsv` extension.  This is designed to illustrate how file format identification tools vary in the results they return and how they determine a match.  Notice how several tools have defaulted to using the file extension as the basis of the match, which in this case gives incorrect results (the file actually contained semi-colon separated values and not tab-separated values).  This demonstrates why it is important to review the basis of the match provided by a given tool (e.g. signature match v.s. extension match) and not to blindly trust the file format identifier suggested by that tool.
+
+```json
+{
+  "operationId": "00000000-0000-4000-8000-000000000001",
+  "results": [
+    {
+      "fileName": "12-semicolon.tsv",
+      "identifiers": [
+        {
+          "value": "x-fmt/13",
+          "scheme": "PRONOM",
+          "uri": "https://www.nationalarchives.gov.uk/pronom/x-fmt/13"
+        },
+        {
+          "value": "text/tab-separated-values",
+          "scheme": "MIME"
+        },
+        {
+          "value": "fdd000533",
+          "scheme": "LOC",
+          "uri": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000533.shtml"
+        },
+        {
+          "value": "Q105859558",
+          "scheme": "WIKIDATA",
+          "uri": "https://www.wikidata.org/wiki/Q105859558"
+        },
+        {
+          "value": "video/x-tsv",
+          "scheme": "MIME"
+        },
+        {
+          "value": "text/plain",
+          "scheme": "MIME"
+        },
+        {
+          "value": "text/csv; delimiter=semicolon",
+          "scheme": "MIME"
+        }
+      ],
+      "provenance": {
+        "tools": [
+          {
+            "name": "siegfried",
+            "version": "1.11.4",
+            "identifiers": [
+              {
+                "value": "x-fmt/13",
+                "scheme": "PRONOM",
+                "uri": "https://www.nationalarchives.gov.uk/pronom/x-fmt/13"
+              },
+              {
+                "value": "text/tab-separated-values",
+                "scheme": "MIME"
+              },
+              {
+                "value": "fdd000533",
+                "scheme": "LOC",
+                "uri": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000533.shtml"
+              },
+              {
+                "value": "Q105859558",
+                "scheme": "WIKIDATA",
+                "uri": "https://www.wikidata.org/wiki/Q105859558"
+              },
+              {
+                "value": "video/x-tsv",
+                "scheme": "MIME"
+              }
+            ],
+            "matches": [
+              {
+                "identifiers": [
+                  {
+                    "value": "x-fmt/13",
+                    "scheme": "PRONOM",
+                    "uri": "https://www.nationalarchives.gov.uk/pronom/x-fmt/13"
+                  },
+                  {
+                    "value": "text/tab-separated-values",
+                    "scheme": "MIME"
+                  }
+                ],
+                "identificationDate": "2026-12-17T12:24:45.362192Z",
+                "signatureLibrary": "pronom",
+                "signatureLibraryDetails": "DROID_SignatureFile_V125.xml; container-signature-20260119.xml",
+                "signatureFile": "default.sig",
+                "signatureCreated": "2026-09-27T12:04:15+10:00",
+                "sourceIdentifier": "x-fmt/13",
+                "sourceScheme": "PRONOM",
+                "basis": "extension match tsv",
+                "formatName": "Tab-separated Values",
+                "warning": "match on extension only"
+              },
+              {
+                "identifiers": [
+                  {
+                    "value": "text/tab-separated-values",
+                    "scheme": "MIME"
+                  }
+                ],
+                "identificationDate": "2026-12-17T12:24:45.362192Z",
+                "signatureLibrary": "tika",
+                "signatureLibraryDetails": "tika-mimetypes.xml (3.2.3, 2025-09-11)",
+                "signatureFile": "default.sig",
+                "signatureCreated": "2026-09-27T12:04:15+10:00",
+                "sourceIdentifier": "text/tab-separated-values",
+                "sourceScheme": "MIME",
+                "basis": "extension match tsv",
+                "warning": "match on filename only"
+              },
+              {
+                "identifiers": [
+                  {
+                    "value": "text/tab-separated-values",
+                    "scheme": "MIME"
+                  },
+                  {
+                    "value": "fdd000533",
+                    "scheme": "LOC",
+                    "uri": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000533.shtml"
+                  }
+                ],
+                "identificationDate": "2026-12-17T12:24:45.362192Z",
+                "signatureLibrary": "loc",
+                "signatureLibraryDetails": "fddXML.zip (2025-12-09, DROID_SignatureFile_V125.xml, container-signature-20260119.xml)",
+                "signatureFile": "default.sig",
+                "signatureCreated": "2026-09-27T12:04:15+10:00",
+                "sourceIdentifier": "fdd000533",
+                "sourceScheme": "LOC",
+                "basis": "extension match tsv",
+                "formatName": "TSV, Tab-Separated Values",
+                "warning": "match on extension only"
+              },
+              {
+                "identifiers": [
+                  {
+                    "value": "Q105859558",
+                    "scheme": "WIKIDATA",
+                    "uri": "https://www.wikidata.org/wiki/Q105859558"
+                  },
+                  {
+                    "value": "video/x-tsv",
+                    "scheme": "MIME"
+                  }
+                ],
+                "identificationDate": "2026-12-17T12:24:45.362192Z",
+                "signatureLibrary": "wikidata",
+                "signatureLibraryDetails": "wikidata-definitions-4.0.0 (2026-09-27)",
+                "signatureFile": "default.sig",
+                "signatureCreated": "2026-09-27T12:04:15+10:00",
+                "sourceIdentifier": "Q105859558",
+                "sourceScheme": "WIKIDATA",
+                "basis": "extension match tsv",
+                "formatName": "Time Shift Video"
+              }
+            ]
+          },
+          {
+            "name": "libmagic",
+            "version": "5.46",
+            "identifiers": [
+              {
+                "value": "text/plain",
+                "scheme": "MIME"
+              }
+            ],
+            "matches": [
+              {
+                "identifiers": [
+                  {
+                    "value": "text/plain",
+                    "scheme": "MIME"
+                  }
+                ],
+                "identificationDate": "2026-12-17T12:24:45.362192Z",
+                "signatureLibrary": "libmagic",
+                "signatureLibraryDetails": "file-5.46\nmagic file from /etc/magic:/usr/share/misc/magic",
+                "basis": "mime magic",
+                "formatName": "ASCII text"
+              }
+            ]
+          },
+          {
+            "name": "tika",
+            "source": "arkivum-integrity:FileEntity.contentType",
+            "identifiers": [
+              {
+                "value": "text/csv; delimiter=semicolon",
+                "scheme": "MIME"
+              }
+            ],
+            "matches": [
+              {
+                "identifiers": [
+                  {
+                    "value": "text/csv; delimiter=semicolon",
+                    "scheme": "MIME"
+                  }
+                ],
+                "sourceIdentifier": "text/csv; delimiter=semicolon",
+                "sourceScheme": "MIME"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
+```
