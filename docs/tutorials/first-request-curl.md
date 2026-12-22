@@ -1,16 +1,16 @@
 # Run your first identification with curl
 
-This tutorial submits a FFIS request for a single staged file and retrieves the resulting JSON report.
+This tutorial submits a FFIS request for a single file and retrieves the resulting JSON report.
 
 ## Prerequisites
 
-- An authorised account and an API access token. See [Getting access](../index.md#getting-access).
-- A small test file, such as a CSV file, already staged in your assigned ingest location. Use the relative ingest path returned by staging.
+- An authorised account and an API access token. See [request access](https://github.com/EOSC-EDEN/wp2-arkivum-eden-wrapper#request-access).
+- A small test file, such as a CSV file, which you have uploaded to your assigned FFIS service. Use the relative ingest path returned by the upload process.
 - A terminal with `curl` and `jq`.
 
 ## 1. Set the request details
 
-Set the base URL supplied for your Wrapper API (including any API prefix, but no trailing slash). Set the relative path to your staged file.
+Set the base URL supplied for your Wrapper API (including any API prefix, but no trailing slash). Set the relative path to your uploaded file.
 
 ```bash
 export API_BASE_URL="https://your-wrapper-api.example"
@@ -21,7 +21,7 @@ export ACCESS_TOKEN
 
 Paste your actual bearer token at the prompt and press Enter. Do not include the word `Bearer` in the token.
 
-## 2. Submit the identification
+## 2. Submit the request for file format identification to the FFIS
 
 ```bash
 RESPONSE=$(curl -fsS \
@@ -66,7 +66,7 @@ curl -fsS "$API_BASE_URL/wrapper-requests/$OPERATION_ID/results" \
 jq '.results[] | {fileName, identifiers, provenance}' ffis-result.json
 ```
 
-The report contains a result for the discovered file. The standalone result lists format candidates and available provenance directly on each file result. For fields and examples, see the [result format](../reference/result-container.md).
+The report contains a result for the uploaded file. The standalone result lists format candidates and available provenance directly on each file result. For fields and examples, see the [result format](../reference/result-container.md).
 
 Clear the token from your shell when finished:
 
